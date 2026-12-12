@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажёр «Формула казахского языка»</title>
+<meta name="claude:search" content="Тренажёр для телефона к учебнику «Формула казахского языка» Владислава Тена. Сначала выбираешь тему — принадлежность (13), приказы (22), неглагол «Я врач» (29), регулярное прошедшее (36), прошедшее отрицательное «Я не пришёл» (тема 34) или условное «Что бы ты сделал?» (тема 40), — читаешь короткое правило и тренируешься: собираешь слово из блоков, ищешь ошибку, листаешь карточки. Есть разминка «твёрдое / мягкое». Чёрный фон и яркие цветные плашки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: бодрый учебный тон, яркие плашки на чёрном, как обложка учебника
+   IDEA: спутник книги — оглавление тем, внутри каждой правило-«формула» и упражнения
+   PICTURE: строка-формула, ячейки которой заполняются по нажатию
+   COLOUR/TYPE: чёрный, жёлтый, коралл, зелёный, сирень; Roboto Condensed
+   LAYOUT: одна колонка до 560px — главная (выбор темы) → экран темы */
+:root{color-scheme:dark;--bg:#111;--card:#1c1c1c;--ink:#f5f2ea;--mut:#a9a59b;--y:#f2d35c;--c:#ee6a5a;--g:#a8d26e;--l:#cda5ea;--k:#151515}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cn{font-family:'Roboto Condensed',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.pl{border-radius:16px;padding:14px 16px;color:var(--k);position:relative}
+.y{background:var(--y)}.c{background:var(--c)}.g{background:var(--g)}.l{background:var(--l)}
+.over{font:700 15px/1.1 'Roboto Condensed',sans-serif;text-transform:uppercase;margin:0 0 6px}
+h1{font:800 clamp(32px,10vw,46px)/.98 'Roboto Condensed',sans-serif;text-transform:uppercase;margin:0;padding-right:36px}
+.ar{position:absolute;right:14px;top:10px;font:800 36px/1 'Roboto Condensed',sans-serif}
+.auth{font:700 16px 'Roboto Condensed',sans-serif;text-transform:uppercase;margin:8px 0 0}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{min-height:44px;border-radius:12px;background:#262626;padding:8px 14px;font:700 16px 'Roboto Condensed',sans-serif;text-transform:uppercase;flex:none}
+.bk{color:var(--mut);font-size:13px;line-height:1.25}
+</style>
+<header id="hd"></header>
+<main id="app"></main>
+<footer class="disc">Тренажёр создан только для личного некоммерческого использования — для самостоятельной практики по учебнику «Формула казахского языка» (Владислав Тен). Не является изданием автора или издательства, не продаётся и не распространяется. Правила даны в кратком пересказе; полное объяснение — в учебнике.</footer>
+</div>
+
+<style>
+.lead{font-size:16px;color:var(--mut);margin:16px 2px 12px}
+.lead b{color:var(--ink)}
+.topics{display:grid;gap:10px}
+.tc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left;border-radius:18px;padding:16px;color:var(--k);min-height:96px}
+.tc .n{grid-row:span 5;align-self:start;font:800 44px/1 'Roboto Condensed',sans-serif}
+.tc .t{font:800 21px/1.05 'Roboto Condensed',sans-serif;text-transform:uppercase}
+.tc .d{font-size:14px;line-height:1.3;grid-column:2}.tc .f{grid-column:2;font:700 13px 'Roboto Condensed',sans-serif;text-transform:uppercase;opacity:.75}.tc .e{grid-column:2;font:700 15px/1.3 'Roboto Condensed',sans-serif;background:rgba(0,0,0,.1);border-radius:8px;padding:4px 8px;margin-top:4px}.warm .e{background:#1a1a1a}
+.tc .go{grid-row:1/span 5;grid-column:3;font:800 28px 'Roboto Condensed',sans-serif}
+.tc .p{grid-column:2;font:500 13px Roboto,sans-serif;opacity:.75}
+.warm{background:#232323;color:var(--ink);border:2px solid #333}
+.warm .n{color:var(--l)}
+.disc{color:#77736a;font-size:12px;line-height:1.45;margin:28px 2px 0;padding-top:14px;border-top:1px solid #262626}
+.note{color:#77736a;font-size:12px;margin:18px 2px 0}
+
+.th{border-radius:18px;padding:14px 16px;color:var(--k);margin-bottom:10px}
+.th .n{font:800 15px 'Roboto Condensed',sans-serif;text-transform:uppercase}
+.th h2{font:800 27px/1.02 'Roboto Condensed',sans-serif;text-transform:uppercase;margin:2px 0 4px}
+.th p{margin:0;font-size:15px;line-height:1.35}.th .f{font:700 14px 'Roboto Condensed',sans-serif;text-transform:uppercase;opacity:.75;margin-bottom:6px}.th .e{font:700 16px/1.3 'Roboto Condensed',sans-serif;background:rgba(0,0,0,.1);border-radius:8px;padding:6px 10px;margin-top:8px}
+details.rule{background:var(--card);border-radius:16px;margin-bottom:10px}
+details.rule summary{list-style:none;cursor:pointer;min-height:48px;padding:12px 16px;font:700 17px 'Roboto Condensed',sans-serif;text-transform:uppercase;display:flex;justify-content:space-between}
+details.rule summary::-webkit-details-marker{display:none}
+details.rule summary::after{content:'＋'}details.rule[open] summary::after{content:'－'}
+.rb{padding:0 16px 14px}
+.rulebox p{margin:6px 0;font-size:15px}
+.fx{font:700 18px/1.35 'Roboto Condensed',sans-serif;background:#131313;border-radius:12px;padding:10px 12px;margin:6px 0}
+.fx i{font-style:normal;border-radius:6px;padding:0 5px;color:var(--k)}
+.tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font-size:15px;background:#131313;border-radius:12px;padding:10px 12px;margin:8px 0}
+.tb b{font-family:'Roboto Condensed',sans-serif;font-size:17px}
+.ex{color:var(--g);font:700 17px/1.35 'Roboto Condensed',sans-serif}
+.k{color:var(--y);font-weight:700}
+.rulebox h4{font:700 14px 'Roboto Condensed',sans-serif;text-transform:uppercase;color:var(--mut);margin:18px 0 6px}
+.fml{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;background:#131313;border-radius:14px;padding:12px}
+.blk{white-space:nowrap;border-radius:10px;padding:4px 10px 6px;font:800 22px/1.15 'Roboto Condensed',sans-serif;color:var(--k);text-align:center}
+.blk small{display:block;font:700 11px 'Roboto Condensed',sans-serif;text-transform:uppercase;opacity:.7}
+.blk.w{background:var(--ink)}.blk.o{background:transparent;color:var(--ink);border:2px dashed #666}
+.plus{font:800 18px 'Roboto Condensed',sans-serif;color:var(--mut);padding-bottom:6px}
+.res{font-size:15px;color:var(--mut);margin:8px 2px 0}.res b{color:var(--g);font:700 20px 'Roboto Condensed',sans-serif}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.4}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--y);color:var(--k);font:800 15px/28px 'Roboto Condensed',sans-serif;text-align:center}
+.steps li{align-items:start}.sq{font:800 18px/1.2 'Roboto Condensed',sans-serif;margin:3px 0 4px!important}.se{color:var(--mut);font-size:14px!important;line-height:1.4;margin:0 0 6px!important}.se b{color:var(--ink)}
+.sx{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;background:#131313;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:15px}.sx b{color:var(--g)}
+.sw2{font:800 24px 'Roboto Condensed',sans-serif}.sw2 u{text-decoration:none;background:var(--y);color:var(--k);border-radius:5px;padding:0 3px}
+.tap{color:var(--l);font-size:14px;margin:14px 2px -6px}
+.tbl{background:#131313;border-radius:14px;padding:2px 12px}
+.tr{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:6px 10px;padding:10px 0;border-top:1px solid #2a2a2a}.tr:first-child{border-top:0}
+.who{font:800 17px/1.2 'Roboto Condensed',sans-serif;padding-top:6px}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#262626;border:1.5px solid #333;border-radius:10px;padding:5px 10px;line-height:1.2;text-align:left;min-height:44px}
+.pill small{display:block;font-size:11px;color:var(--mut)}
+.pill b{font:700 18px 'Roboto Condensed',sans-serif;color:var(--y)}
+.pill.on{background:var(--y);border-color:var(--y)}.pill.on b,.pill.on small{color:var(--k)}
+.exbox{grid-column:1/-1}.exbox:empty{display:none}
+.exl{background:#1d1d1d;border-radius:12px;padding:8px 10px;margin-top:6px}
+.ebs{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.eb{border-radius:8px;padding:2px 8px;font:700 18px 'Roboto Condensed',sans-serif;color:var(--k);white-space:nowrap}
+.eb.w{background:var(--ink)}.eb.y{background:var(--y)}.eb.gr{background:#444;color:var(--ink)}
+.exl .plus{padding:0}
+.eq{display:block;margin-top:4px;font-size:14px;color:var(--mut)}.eq b{color:var(--g);font:700 18px 'Roboto Condensed',sans-serif}
+.call{border-left:4px solid var(--l);background:#191919;border-radius:4px 12px 12px 4px;padding:10px 12px;margin-top:12px;font-size:15px;line-height:1.4}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#1c1c1c;border-radius:16px;padding:5px;margin:0 0 12px}
+.ptab{min-height:50px;border-radius:12px;font:800 18px 'Roboto Condensed',sans-serif;text-transform:uppercase;color:var(--mut)}
+.ptab.on{background:var(--ink);color:var(--k)}
+.rulebox{background:var(--card);border-radius:20px;padding:16px}
+.rulebox h4:first-child{margin-top:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.tab{min-height:46px;border-radius:12px;background:#232323;color:var(--mut);font:700 15px/1.05 'Roboto Condensed',sans-serif;text-transform:uppercase;padding:6px}
+.tab.on{background:var(--ink);color:var(--k)}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:0 2px 10px}
+.sw{min-height:40px;border-radius:999px;padding:6px 14px;background:#232323;border:1.5px solid #343434;color:var(--mut);font-size:14px}
+.sw.on{background:var(--ink);color:var(--k);border-color:var(--ink)}
+.stats{color:var(--mut);font-size:13px;margin:10px 2px 0}.stats b{color:var(--ink)}
+
+.pn{background:var(--card);border-radius:20px;padding:18px 16px 20px;min-height:330px}
+.lbl{font:700 14px 'Roboto Condensed',sans-serif;text-transform:uppercase;color:var(--mut);margin:0}
+.ru{font:700 27px/1.15 'Roboto Condensed',sans-serif;margin:4px 0 2px}
+.tag{color:var(--l);font-size:14px;margin:2px 0 0}
+.line{font:700 26px/2 'Roboto Condensed',sans-serif;margin:14px 0 16px;padding:10px 12px;border-radius:14px;background:#131313;overflow-wrap:anywhere}
+.sl{display:inline-block;min-width:46px;text-align:center;padding:0 6px;border-radius:8px;line-height:1.4}
+.sl.ok{background:var(--g);color:var(--k)}
+.sl.cur{border:2px dashed var(--y);color:var(--y)}
+.sl.fu{border:2px dashed #444;color:#666}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.op{min-height:58px;border-radius:14px;background:#282828;font:700 22px 'Roboto Condensed',sans-serif;color:var(--ink);border:2px solid #3a3a3a;padding:6px}
+.op:active{transform:scale(.97)}
+.op.no{background:#3a1f1c;border-color:var(--c);color:var(--c);animation:sh .3s}
+.op.yes{background:var(--g);border-color:var(--g);color:var(--k)}
+.op small{display:block;font:400 13px Roboto,sans-serif;color:var(--mut)}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.why{color:var(--y);font-size:15px;min-height:1.5em;margin:12px 0 0}
+.full{font:700 28px/1.2 'Roboto Condensed',sans-serif;color:var(--g);margin:8px 0 4px;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:14px;margin:4px 0}
+.next{min-height:54px;width:100%;border-radius:14px;background:var(--y);color:var(--k);font:800 18px 'Roboto Condensed',sans-serif;text-transform:uppercase;margin-top:14px}
+mark{background:var(--c);color:var(--k);border-radius:6px;padding:0 4px}
+.flip{width:100%;min-height:210px;border-radius:16px;background:#131313;border:2px solid #333;padding:20px;text-align:left;display:block}
+.hint{color:var(--mut);font-size:14px;margin-top:16px}
+.word{font:800 48px/1.1 'Roboto Condensed',sans-serif;margin:10px 0 14px;text-align:center}
+.word u{text-decoration:none;background:var(--l);color:var(--k);border-radius:6px;padding:0 3px}
+.src{background:#131313;border-radius:16px;padding:12px;text-align:center}.src .lbl{text-align:left}.src .word{margin:4px 0 0}
+.stem{font-size:14px;color:var(--mut);margin:6px 0 2px}.stem b{font:700 20px 'Roboto Condensed',sans-serif;color:var(--ink)}.stem u{text-decoration:none;background:var(--l);color:var(--k);border-radius:4px;padding:0 2px}
+.wtr{color:var(--mut);font-size:16px;margin:0 0 4px}
+.task{font:700 22px/1.25 'Roboto Condensed',sans-serif;margin:16px 0 10px}.task b{color:var(--y)}.task small{display:block;font:400 14px Roboto,sans-serif;color:var(--mut)}
+.q{font:700 17px 'Roboto Condensed',sans-serif;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
+</style>
+
+<script>
+{
+
+const V='аәеёиоөуұүыіэюя',HV='аоұыяу';
+const lvI=w=>{for(let i=w.length-1;i>=0;i--)if(V.includes(w[i].toLowerCase()))return i;return -1};
+const lv=w=>w[lvI(w)]||'а';
+const H=w=>HV.includes(lv(w).toLowerCase());
+const lc=w=>w[w.length-1].toLowerCase();
+const M=w=>{const c=lc(w);if(V.includes(c)||'рлмнйң'.includes(c))return'м';if('зж'.includes(c))return'б';return'п'};
+const PK=['1s','2s','2sp','1p','2p','2pp','3'];
+const M2=w=>{const c=lc(w);if(V.includes(c)||'рлйу'.includes(c))return'м';if('мнңзж'.includes(c))return'б';return'п'};
+function end29(w,p,h=H(w),m){m=m||(p=='1p'?M2(w):M(w));const y=h?'ы':'і',d=h?'дар':'дер';return{'1s':m+y+'н','1p':m+y+'з','2s':'с'+y+'ң','2sp':'с'+y+'з','2p':'с'+y+'ң'+d,'2pp':'с'+y+'з'+d,'3':''}[p]}
+const QM=f=>{const c=lc(f);const m=(V.includes(c)||'рлйу'.includes(c))?'м':'мнңзж'.includes(c)?'б':'п';return m+(H(f)?'а':'е')};
+const VL='кқпстшфхцчщ';
+const part=v=>VL.includes(lc(v))?(H(v)?'қан':'кен'):(H(v)?'ған':'ген');
+function cond(v){const c=lc(v),b=v.slice(0,-1),h=H(v);if(V.includes(c))return v+'р';if(c=='й')return b+'яр';if(c=='қ')return b+'ғар';if(c=='к')return b+'гер';if(c=='п')return b+(h?'бар':'бер');return v+(h?'ар':'ер')}
+function condPool(v){const c=lc(v),b=v.slice(0,-1),h=H(v);
+  if(V.includes(c))return[v+'ар',v+'ер',b+(h?'ар':'ер')];
+  if('йқкп'.includes(c)){const alt={'й':v+'р','қ':b+'ғер','к':b+'гар','п':b+(h?'бер':'бар')}[c];return[v+(h?'ар':'ер'),alt,v+(h?'ер':'ар')]}
+  return[v+(h?'ер':'ар'),v+'р',v+(h?'ыр':'ір')]}
+const E40={'1s':'едім','2s':'едің','2sp':'едіңіз','1p':'едік','2p':'едіңдер','2pp':'едіңіздер','3':'еді'};
+
+const P=[{kz:'Мен',ru:'я',p:'1s',nn:1,vn:1},{kz:'Сен',ru:'ты',p:'2s',nn:1,vn:1},{kz:'Сіз',ru:'Вы',p:'2sp',nn:1,vn:2,tag:'Сіз — вежливо, один человек'},{kz:'Ол',ru:'он',p:'3',nn:1,vn:1},{kz:'Біз',ru:'мы',p:'1p',nn:2,vn:2},{kz:'Сендер',ru:'вы',p:'2p',nn:2,vn:2,tag:'Сендер — на «ты», несколько человек'},{kz:'Сіздер',ru:'Вы',p:'2pp',nn:2,vn:2,tag:'Сіздер — вежливо, несколько человек'},{kz:'Олар',ru:'они',p:'3',nn:2,vn:2}];
+const NOUNS=[['дәрігер','врач','врачи'],['қазақ','казах','казахи'],['мұғалім','учитель','учителя'],['студент','студент','студенты'],['аудармашы','переводчик','переводчики'],['инженер','инженер','инженеры'],['үйде','дома','дома'],['жұмыста','на работе','на работе'],['қыз','девушка','девушки'],['дос','друг','друзья'],['әнші','певец','певцы'],['Астанада','в Астане','в Астане'],['мектепте','в школе','в школе'],['жазушы','писатель','писатели'],['француз','француз','французы'],['спортшы','спортсмен','спортсмены']];
+const V34=[['қара','смотрел','смотрели'],['іш','пил','пили'],['кел','пришёл','пришли'],['бар','ходил','ходили'],['көр','видел','видели'],['айт','сказал','сказали'],['жаз','писал','писали'],['оқы','читал','читали'],['тыңда','слушал','слушали'],['же','ел','ели'],['ұйықта','спал','спали'],['шық','выходил','выходили'],['сөйле','говорил','говорили'],['біл','знал','знали'],['кет','уехал','уехали'],['тап','нашёл','нашли'],['ойна','играл','играли'],['жүз','плавал','плавали']];
+const V40=[['айт','сказал','сказали',[['не','что'],['кімге','кому'],['қалай','как']]],['кет','уехал','уехали',[['қайда','куда'],['қашан','когда'],['кіммен','с кем']]],['бар','пошёл','пошли',[['қайда','куда'],['қашан','когда'],['неге','почему']]],['кел','пришёл','пришли',[['қашан','когда'],['кіммен','с кем'],['қайдан','откуда']]],['оқы','прочитал','прочитали',[['не','что'],['қайда','где'],['қашан','когда']]],['же','съел','съели',[['не','что'],['қайда','где'],['кіммен','с кем']]],['іш','выпил','выпили',[['не','что'],['кіммен','с кем']]],['сөйле','говорил','говорили',[['кіммен','с кем'],['қалай','как']]],['жаз','написал','написали',[['не','что'],['кімге','кому'],['қашан','когда']]],['ал','взял','взяли',[['не','что'],['қайдан','откуда'],['қашан','когда']]],['шық','вышел','вышли',[['қашан','когда'],['қайдан','откуда']]],['жап','закрыл','закрыли',[['не','что'],['қашан','когда']]],['қой','поставил','поставили',[['не','что'],['қайда','куда']]],['төк','вылил','вылили',[['не','что'],['қайда','куда']]],['тап','нашёл','нашли',[['не','что'],['қалай','как']]],['көр','увидел','увидели',[['не','что'],['кімді','кого'],['қайда','где']]],['біл','узнал','узнали',[['не','что'],['қайдан','откуда'],['қалай','как']]]];
+const TT={29:'слово + окончание лица (+ ма/ба/па?)',34:'глагол + ған/қан + жоқ + лицо',40:'вопрос + глагол + ар/ер/р + еді…'};
+const TN={29:'29 · «Я врач»',34:'34 · «Я не пришёл»',40:'40 · «Что бы ты сделал?»'};
+
+const pick=a=>a[Math.random()*a.length|0];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function opts(c,near,far=[]){const s=[...new Set([...shuf(near),...shuf(far)])].filter(x=>x!==c).slice(0,3);return shuf([c,...s])}
+function endNear(p,w){const o=[];for(const h of[true,false])for(const m of['м','б','п'])o.push(end29(w,p,h,m));return o}
+const endFar=(p,w)=>PK.filter(x=>x!==p).map(x=>end29(w,x));
+
+function why29(w,p){if(p=='3')return'С «ол / олар» окончание не нужно: Ол '+w+'.';let s=`«${w}» — последняя гласная «${lv(w)}» → ${H(w)?'твёрдое, окончание с «ы»':'мягкое, окончание с «і»'}.`;if(p=='1s')s+=` Последняя буква «${lc(w)}» → «${M(w)}…» (мын — после гласных и р, л, м, н; бын — после з, ж; пын — после остальных).`;if(p=='1p')s+=` Последняя буква «${lc(w)}» → «${M2(w)}…» (мыз — после гласных и р, л, й; быз — после м, н, ң, з, ж; пыз — после остальных).`;return s}
+const whyQ=f=>`Последняя буква «${lc(f)}»: ма/ме — после гласных и р, л, й, у; ба/бе — после м, н, ң, з, ж; па/пе — после остальных. Гласная — по слову: ${H(f)?'твёрдое → а':'мягкое → е'}.`;
+const whyP=v=>`«${v}» — ${H(v)?'твёрдое':'мягкое'}; на «${lc(v)}» — ${VL.includes(lc(v))?'глухая → қан/кен':'гласная или звонкая → ған/ген'}.`;
+const whyJ='После «жоқ» всё твёрдое: жоқпын, жоқсың, жоқсыз, жоқпыз, жоқсыңдар, жоқсыздар; с «ол / олар» — просто «жоқ».';
+function whyC(v){const c=lc(v),h=H(v);let r;if(V.includes(c))r='оканчивается на гласную → просто +р';else if(c=='й')r='Й + АР = ЯР';else if(c=='қ')r='Қ + АР = ҒАР: қ становится ғ';else if(c=='к')r='К + ЕР = ГЕР: к становится г';else if(c=='п')r=`П + ${h?'АР = БАР':'ЕР = БЕР'}: п становится б`;else r=h?'твёрдое, на согласную → +ар':'мягкое, на согласную → +ер';return`«${v}»: ${r}.`}
+const whyE='В конце «еді» + лицо: едім, едің, едіңіз, едік, едіңдер, едіңіздер; ол / олар — еді.';
+
+function gen(t,q){const pr=pick(P);let steps=[],parts,ru;
+  if(t==29){const n=pick(NOUNS),w=n[0],e=end29(w,pr.p);steps.push({ans:e,opts:opts(e,endNear(pr.p,w),endFar(pr.p,w)),why:why29(w,pr.p)});parts=[pr.kz+' ',w,0];
+    if(q){const a=QM(w+e);steps.push({ans:a,opts:opts(a,['ма','ме','ба','бе','па','пе']),why:whyQ(w+e)});parts.push(' ',1,'?')}
+    ru=cap(pr.ru)+' '+(pr.nn==2?n[2]:n[1])+(q?'?':'')}
+  else if(t==34){const v=pick(V34),pa=part(v[0]),e=end29('жоқ',pr.p);steps.push({ans:pa,opts:shuf(['ған','ген','қан','кен']),why:whyP(v[0])},{ans:e,opts:opts(e,endNear(pr.p,'жоқ'),endFar(pr.p,'жоқ')),why:whyJ});parts=[pr.kz+' ',v[0],0,' жоқ',1];
+    if(q){const a=QM('жоқ'+e);steps.push({ans:a,opts:opts(a,['ма','ме','ба','бе','па','пе']),why:whyQ('жоқ'+e)});parts.push(' ',2,'?')}
+    ru=cap(pr.ru)+' не '+(pr.vn==2?v[2]:v[1])+(q?'?':'')}
+  else{const v=pick(V40),w=pick(v[3]),f=cond(v[0]),e=E40[pr.p];steps.push({ans:f,opts:opts(f,condPool(v[0])),why:whyC(v[0])},{ans:e,opts:opts(e,Object.values(E40)),why:whyE});parts=[pr.kz+' ',w[0]+' ',0,' ',1,'?'];
+    ru=cap(w[1])+' бы '+pr.ru+' '+(pr.vn==2?v[2]:v[1])+'?'}
+  return{t,steps,parts,ru,tag:pr.tag||''}}
+const sent=(it,vals,k=-1)=>it.parts.map(x=>typeof x=='number'?(x===k?`<mark>${vals[x]||'∅'}</mark>`:vals[x]):x).join('');
+const lab=o=>o===''?'∅ ничего':o;
+
+
+// ===== Темы 13, 22, 36 =====
+const isV=w=>V.includes(lc(w));
+const alt=s=>{const c=lc(s),b=s.slice(0,-1);return c=='қ'?b+'ғ':c=='к'?b+'г':c=='п'?b+'б':s};
+const plur=w=>{const c=lc(w),h=H(w);const d=(V.includes(c)||'руй'.includes(c))?'л':'лмнңзж'.includes(c)?'д':'т';return d+(h?'ар':'ер')};
+function poss(w,p,h=H(w),v=isV(w)){const y=h?'ы':'і';return{'1s':v?'м':y+'м','2s':v?'ң':y+'ң','2p':v?'ң':y+'ң','2sp':v?'ң'+y+'з':y+'ң'+y+'з','2pp':v?'ң'+y+'з':y+'ң'+y+'з','1p':v?'м'+y+'з':y+'м'+y+'з','3':v?'с'+y:y}[p]}
+const P13=[{kz:'Менің',p:'1s',r:{m:'мой',f:'моя',n:'моё'}},{kz:'Сенің',p:'2s',r:{m:'твой',f:'твоя',n:'твоё'}},{kz:'Сіздің',p:'2sp',r:{m:'Ваш',f:'Ваша',n:'Ваше'},tag:'Сіздің — вежливо, одному человеку'},{kz:'Оның',p:'3',r:'его'},{kz:'Біздің',p:'1p',r:{m:'наш',f:'наша',n:'наше'}},{kz:'Сендердің',p:'2p',r:'ваши',pl:1,tag:'Сендердің — на «ты», нескольким; предмет во мн. числе'},{kz:'Сіздердің',p:'2pp',r:'Ваши',pl:1,tag:'Сіздердің — вежливо, нескольким; предмет во мн. числе'},{kz:'Олардың',p:'3',r:'их'}];
+const N13=[['үй','дом','дома','m'],['ана','мама','мамы','f'],['дос','друг','друзья','m'],['кілт','ключ','ключи','m'],['әке','отец','отцы','m'],['мақсат','цель','цели','f'],['аға','брат','братья','m'],['жұмыс','работа','работы','f'],['телефон','телефон','телефоны','m'],['қала','город','города','m'],['әже','бабушка','бабушки','f'],['бала','ребёнок','дети','m'],['есім','имя','имена','n'],['пәтер','квартира','квартиры','f'],['сөмке','сумка','сумки','f'],['ұл','сын','сыновья','m'],['қыз','дочь','дочери','f'],['әуежай','аэропорт','аэропорты','m']];
+const V22=[['бар','иди','идите'],['кел','приходи','приходите'],['же','ешь','ешьте'],['жаса','делай','делайте'],['отыр','садись','садитесь'],['тұр','вставай','вставайте'],['айт','скажи','скажите'],['оқы','читай','читайте'],['жаз','пиши','пишите'],['тыңда','слушай','слушайте'],['қара','смотри','смотрите'],['іш','пей','пейте'],['кір','входи','входите'],['күт','жди','ждите'],['сөйле','говори','говорите'],['ұйықта','спи','спите'],['шық','выходи','выходите'],['жап','закрой','закройте']];
+const P22=P.filter(x=>['2s','2sp','2p','2pp'].includes(x.p));
+const V36=[['бар','ходил','ходили'],['кел','приходил','приходили'],['оқы','читал','читали'],['жаз','писал','писали'],['жұмыс істе','работал','работали'],['сөйле','говорил','говорили'],['ойна','играл','играли'],['қыдыр','гулял','гуляли'],['іш','пил','пили'],['же','ел','ели'],['көмектес','помогал','помогали'],['шық','выходил','выходили'],['жап','закрывал','закрывали'],['ұйықта','спал','спали'],['тыңда','слушал','слушали'],['кет','уезжал','уезжали'],['көр','видел','видели'],['біл','знал','знали'],['қой','ставил','ставили'],['төк','проливал','проливали']];
+function imp(s,p,h=H(s),v=isV(s)){if(p=='2s')return s;const y=h?'ы':'і',b=v?s:alt(s)+y;return b+{'2sp':'ң'+y+'з','2p':'ң'+(h?'дар':'дер'),'2pp':'ң'+y+'з'+(h?'дар':'дер')}[p]}
+function conv(s){const c=lc(s),b=s.slice(0,-1),h=H(s);if('ыі'.includes(c))return b+'и';if(V.includes(c))return s+'й';if(c=='й')return h?b+'я':s+'е';if(c=='қ')return b+'ға';if(c=='к')return b+'ге';if(c=='п')return b+(h?'ба':'бе');return s+(h?'а':'е')}
+function whyConv(s){const c=lc(s),h=H(s);let r;if('ыі'.includes(c))r='Ы/І + Й = И';else if(V.includes(c))r='на гласную → +й';else if(c=='й')r=h?'Й + А = Я':'мягкое → +е';else if(c=='қ')r='Қ + А = ҒА: қ становится ғ';else if(c=='к')r='К + Е = ГЕ: к становится г';else if(c=='п')r=`П + ${h?'А = БА':'Е = БЕ'}: п становится б`;else r=h?'твёрдое, на согласную → +а':'мягкое, на согласную → +е';return`«${s}»: ${r}.`}
+function gen2(t,q){
+  if(t==13){const pr=pick(P13),n=pick(N13),w=n[0];let steps=[],parts=[pr.kz+' ',w],base=w;
+    if(pr.pl){const pl=plur(w);base=w+pl;steps.push({ans:pl,opts:shuf(['лар','лер','дар','дер','тар','тер']).filter(x=>x!==pl).slice(0,3).concat(pl).sort(()=>Math.random()-.5),why:`С «${pr.kz.toLowerCase()}» предмет всегда во множественном числе. лар/лер — после гласных и р, у, й; дар/дер — после л, м, н, ң, з, ж; тар/тер — после остальных. «${w}» → ${pl}.`});parts.push(0)}
+    const e=poss(base,pr.p),k=steps.length,near=[];for(const h of[true,false])for(const v of[true,false])near.push(poss(base,pr.p,h,v));
+    steps.push({ans:e,opts:opts(e,near,PK.filter(x=>x!==pr.p).map(x=>poss(base,x))),why:`«${base}» — на ${isV(base)?'гласную':'согласную'}, ${H(base)?'твёрдое':'мягкое'} → ${e}. Менің: м / ым; сенің: ң / ың; сіздің: ңыз / ыңыз; біздің: мыз / ымыз; оның, олардың: сы / ы.`});parts.push(k);
+    const ru=(typeof pr.r=='string'?pr.r:pr.r[n[3]])+' '+(pr.pl?n[2]:n[1]);return{t,steps,parts,ru:cap(ru),tag:pr.tag||''}}
+  if(t==22){const pr=pick(P22),v=pick(V22),s=v[0],f=imp(s,pr.p),pool=[...P22.map(x=>imp(s,x.p))];const h=H(s),y=h?'і':'ы';
+    if(pr.p!='2s')pool.push(imp(s,pr.p,!h),imp(s,pr.p,h,!isV(s)));
+    const steps=[{ans:f,opts:opts(f,pool),why:pr.p=='2s'?'С «сен» — просто основа глагола, ничего не добавляем.':`«${s}» — на ${isV(s)?'гласную → сразу ң…':'согласную → ың… /ің…'}, ${h?'твёрдое':'мягкое'}.${alt(s)!==s&&!isV(s)?` Перед гласной ${lc(s)} становится ${lc(alt(s))}.`:''} Сіз: (ы)ңыз · Сендер: (ы)ңдар · Сіздер: (ы)ңыздар.`}],parts=['('+pr.kz+') ',0];
+    if(q){const sh=H(f)?'шы':'ші';steps.push({ans:sh,opts:['шы','ші'],why:'Смягчение «пожалуйста»: +шы после твёрдого слова, +ші после мягкого.'});parts.push(1)}
+    parts.push('!');return{t,steps,parts,ru:cap(pr.vn==2&&pr.p!='2s'?v[2]:v[1])+(q?', пожалуйста':'')+'!',tag:pr.tag||''}}
+  // 36
+  const pr=pick(P),v=pick(V36),s=v[0],cv=conv(s),ty=H(s)?'тын':'тін',e=end29(cv+ty,pr.p),b=s.slice(0,-1),h=H(s);
+  const c0=lc(s),cpool=V.includes(c0)?[s+(h?'а':'е'),s+'и',b+'и',s+'йы']:[s+(h?'а':'е'),s+(h?'е':'а'),s+'й',s+'и'];
+  return{t,steps:[{ans:cv,opts:opts(cv,cpool),why:whyConv(s)},{ans:ty,opts:['тын','тін'],why:'тын — после твёрдого слова, тін — после мягкого.'},{ans:e,opts:opts(e,endNear(pr.p,cv+ty),endFar(pr.p,cv+ty)),why:'После тын/тін: мын, сың, сыз, быз, сыңдар, сыздар; с «ол / олар» — ничего не добавляем.'}],
+    parts:[pr.kz+' бұрын жиі ',0,1,2],ru:'Раньше '+pr.ru+' часто '+(pr.vn==2?v[2]:v[1]),tag:pr.tag||''}}
+
+const TOP={
+ 13:{c:'y',page:'стр. 40',t:'«Мой, твой, наш…»',sub:'Принадлежность',d:'Менің досым, сіздің кілтіңіз, біздің қаламыз.',opt:0,
+  rule:`<div class="fx">(менің…) слово + <i class="y">окончание принадлежности</i></div>
+  <p><span class="k">Шаг 1.</span> Слово оканчивается на гласную или согласную? <span class="k">Шаг 2.</span> Твёрдое (ы) или мягкое (і)?</p>
+  <div class="tb"><b>Менің</b><span>м · ым / ім</span><b>Сенің</b><span>ң · ың / ің</span><b>Сіздің</b><span>ңыз / ңіз · ыңыз / іңіз</span><b>Біздің</b><span>мыз / міз · ымыз / іміз</span><b>Оның, Олардың</b><span>сы / сі · ы / і</span></div>
+  <p><span class="k">Сендердің, Сіздердің</span> — предмет всегда во мн. числе: лар/лер (после гласных, р, у, й), дар/дер (после л, м, н, ң, з, ж), тар/тер (после остальных) + ың / ыңыз.</p>
+  <p class="ex">Менің мақсатым · Сіздің кілтіңіз · Оның әкесі · Сендердің балаларың</p>
+  <p class="mut">В речи «менің, сенің…» обычно опускают: мақсатым = моя цель.</p>`},
+ 22:{c:'c',page:'стр. 70',t:'«Сделай(те)!»',sub:'Приказы для второго лица',d:'Бар! Келіңіз! Жасаңдар! — и мягкое «пожалуйста» с шы/ші.',opt:'Добавлять «пожалуйста» (шы / ші)',
+  rule:`<div class="fx">глагол + <i class="c">окончание приказа</i> (+ <i class="l">шы / ші</i>)</div>
+  <div class="tb"><b>Сен</b><span>ничего: Бар! Кел! Же!</span><b>Сіз</b><span>на гласную ңыз / ңіз · на согласную ыңыз / іңіз</span><b>Сендер</b><span>ңдар / ңдер · ыңдар / іңдер</span><b>Сіздер</b><span>ңыздар / ңіздер · ыңыздар / іңіздер</span></div>
+  <p>Перед гласной окончания: қ → ғ, к → г, п → б (шық → шығыңыз, жап → жабыңыз).</p>
+  <p><span class="k">Смягчение:</span> в конце +шы / ші: Баршы! Келіңізші!</p>
+  <p class="ex">Бар! · Келіңіз! · Жеңдер! · Жасаңыздар!</p>`},
+ 36:{c:'g',page:'стр. 120',t:'«Раньше я часто…»',sub:'Регулярное прошедшее время',d:'То, что раньше бывало постоянно: Мен бұрын жиі баратынмын.',opt:0,
+  rule:`<div class="fx">(бұрын) глагол + <i class="g">а / е / й</i> + <i class="c">тын / тін</i> + <i class="y">лицо</i></div>
+  <p><span class="k">Шаг 1.</span> На согласную: твёрдый +а, мягкий +е. На гласную: +й.</p>
+  <div class="tb"><b>Ы/І + Й</b><span>= И (оқы → оқитын)</span><b>Й + А</b><span>= Я (қой → қоятын)</span><b>Қ + А</b><span>= ҒА (шық → шығатын)</span><b>К + Е</b><span>= ГЕ (төк → төгетін)</span><b>П + А/Е</b><span>= БА/БЕ (жап → жабатын)</span></div>
+  <p><span class="k">Шаг 2.</span> тын (твёрдое) / тін (мягкое). <span class="k">Шаг 3.</span> Лицо:</p>
+  <div class="tb"><b>Мен</b><span>…тынмын</span><b>Сен</b><span>…тынсың</span><b>Сіз</b><span>…тынсыз</span><b>Біз</b><span>…тынбыз</span><b>Сендер</b><span>…тынсыңдар</span><b>Сіздер</b><span>…тынсыздар</span><b>Ол, Олар</b><span>…тын</span></div>
+  <p class="ex">Мен бұрын жиі баратынмын · Сен оқитынсың · Біз жұмыс істейтінбіз</p>`},
+ 29:{opt:'Добавлять вопросы (ма / ба / па)',c:'l',page:'стр. 96',t:'«Я врач»',sub:'Неглагол в настоящем времени',d:'Кто ты, где ты, какой ты — без глагола: Мен дәрігермін, Сен үйдесің бе?',
+  rule:`<p><span class="k">Шаг 1.</span> Последняя гласная слова: а, о, ұ, ы → твёрдое (окончание с <b>ы</b>); ә, е, ө, ү, і → мягкое (с <b>і</b>).</p>
+  <div class="fx">слово + <i class="y">окончание лица</i> (+ <i class="l">ма/ба/па?</i>)</div>
+  <div class="tb"><b>Мен</b><span>мын / мін · бын / бін после з, ж · пын / пін после глухих</span><b>Сен</b><span>сың / сің</span><b>Сіз</b><span>сыз / сіз</span><b>Біз</b><span>мыз / міз · быз / біз после м, н, ң, з, ж · пыз / піз после глухих</span><b>Сендер</b><span>сыңдар / сіңдер</span><b>Сіздер</b><span>сыздар / сіздер</span><b>Ол, Олар</b><span>ничего не добавляем</span></div>
+  <p><span class="k">Вопрос</span> смотрит на последнюю букву: <b>ма/ме</b> после гласных и р, л, й, у · <b>ба/бе</b> после м, н, ң, з, ж · <b>па/пе</b> после остальных.</p>
+  <p class="ex">Мен дәрігермін · Сен қазақсың ба? · Ол дәрігер ме?</p>`},
+ 34:{opt:'Добавлять вопросы (ма / ба / па)',c:'y',page:'стр. 114',t:'«Я не пришёл»',sub:'Прошедшее время, отрицание',d:'Разговорное «не делал»: Мен қараған жоқпын, Сен ішкен жоқсың ба?',
+  rule:`<div class="fx">глагол + <i class="c">ған / ген · қан / кен</i> + жоқ + <i class="y">лицо</i></div>
+  <p><span class="k">Шаг 1.</span> Твёрдый глагол → ған / қан, мягкий → ген / кен.</p>
+  <p><span class="k">Шаг 2.</span> На гласную или звонкую → <b>ған / ген</b>; на глухую (к, қ, п, с, т, ш) → <b>қан / кен</b>.</p>
+  <p><span class="k">Шаг 3.</span> После «жоқ» окончания всегда твёрдые:</p>
+  <div class="tb"><b>Мен</b><span>жоқпын</span><b>Сен</b><span>жоқсың</span><b>Сіз</b><span>жоқсыз</span><b>Біз</b><span>жоқпыз</span><b>Сендер</b><span>жоқсыңдар</span><b>Сіздер</b><span>жоқсыздар</span><b>Ол, Олар</b><span>жоқ</span></div>
+  <p>Вопрос: жоқпын <b>ба</b>? · жоқ <b>па</b>? · жоқсыңдар <b>ма</b>?</p>
+  <p class="ex">Мен қараған жоқпын · Сен ішкен жоқсың ба?</p>`},
+ 40:{opt:0,c:'c',page:'стр. 130',t:'«Что бы ты сделал?»',sub:'Условное время с вопросительным словом',d:'Куда бы, что бы, с кем бы: Мен қайда кетер едім? Сен не айтар едің?',
+  rule:`<div class="fx">вопрос. слово + глагол + <i class="g">ар / ер / р</i> + <i class="y">еді + лицо</i></div>
+  <p><span class="k">Шаг 1.</span> На согласную: твёрдый → <b>ар</b>, мягкий → <b>ер</b>. На гласную → просто <b>р</b>.</p>
+  <div class="tb"><b>Й + АР</b><span>= ЯР (қой → қояр)</span><b>Қ + АР</b><span>= ҒАР (шық → шығар)</span><b>К + ЕР</b><span>= ГЕР (төк → төгер)</span><b>П + АР/ЕР</b><span>= БАР/БЕР (жап → жабар)</span></div>
+  <p><span class="k">Шаг 2.</span> В конце «еді» + лицо:</p>
+  <div class="tb"><b>Мен</b><span>едім</span><b>Сен</b><span>едің</span><b>Сіз</b><span>едіңіз</span><b>Біз</b><span>едік</span><b>Сендер</b><span>едіңдер</span><b>Сіздер</b><span>едіңіздер</span><b>Ол, Олар</b><span>еді</span></div>
+  <p class="ex">Мен қайда кетер едім? · Сен не айтар едің?</p>`}
+};
+
+const BOOK={
+13:['Принадлежность или владение','','Кому принадлежит предмет: мой, твой, наш, ваш, его, их.','Менің досым — мой друг · Сіздің кілтіңіз — Ваш ключ'],
+22:['Приказы для второго лица','положительная форма','Просьбы и приказы тому, к кому обращаешься: «сделай», «сделайте».','Бар! — Иди! · Келіңіз! — Приходите!'],
+29:['Неглагол в настоящем времени','положительная форма и вопрос','Предложения без глагола: кто ты, где ты, какой ты — и вопрос к ним.','Мен дәрігермін — Я врач · Сен үйдесің бе? — Ты дома?'],
+34:['Прошедшее время','вторая отрицательная форма','Разговорное «не сделал» в прошлом: глагол + ған + жоқ.','Мен көрген жоқпын — Я не видел · Сен келген жоқсың ба? — Ты не пришёл?'],
+36:['Регулярное прошедшее время 1','положительная форма','То, что раньше было постоянно, а теперь нет. Часто со словом бұрын — раньше.','Мен бұрын көп оқитынмын — Раньше я много читал'],
+40:['Условное время 1','вопрос с вопросительными словами','Сослагательное «что бы…», «куда бы…» с вопросительным словом.','Сен не істер едің? — Что бы ты сделал?']};
+for(const k in BOOK){const [t,f,s,e]=BOOK[k];Object.assign(TOP[k],{t,f,sub:s,d:e})}
+const X=(b,ru,hi=1)=>[b,ru,hi];
+const RULES={
+13:{f:[['кто владеет','менің','o'],['слово','дос','w'],['окончание','ым','y']],res:'менің досым',ru:'мой друг',
+ s:['Слово оканчивается на <b>гласную</b> или <b>согласную</b>?','Твёрдое (а, о, ұ, ы) → окончание с <b>ы</b>, мягкое (ә, е, ө, ү, і) → с <b>і</b>.'],
+ t:[{h:'Окончания',r:[
+  ['Менің',[['на гласную','м',[X(['ана','м'],'моя мама'),X(['әке','м'],'мой отец')]],['на согласную','ым / ім',[X(['дос','ым'],'мой друг'),X(['кілт','ім'],'мой ключ')]]]],
+  ['Сенің',[['на гласную','ң',[X(['ана','ң'],'твоя мама'),X(['әке','ң'],'твой отец')]],['на согласную','ың / ің',[X(['дос','ың'],'твой друг'),X(['кілт','ің'],'твой ключ')]]]],
+  ['Сіздің',[['на гласную','ңыз / ңіз',[X(['ана','ңыз'],'Ваша мама'),X(['әке','ңіз'],'Ваш отец')]],['на согласную','ыңыз / іңіз',[X(['дос','ыңыз'],'Ваш друг'),X(['кілт','іңіз'],'Ваш ключ')]]]],
+  ['Біздің',[['на гласную','мыз / міз',[X(['ана','мыз'],'наша мама'),X(['әке','міз'],'наш отец')]],['на согласную','ымыз / іміз',[X(['дос','ымыз'],'наш друг'),X(['үй','іміз'],'наш дом')]]]],
+  ['Оның, Олардың',[['на гласную','сы / сі',[X(['ана','сы'],'его мама'),X(['әке','сі'],'его отец')]],['на согласную','ы / і',[X(['дос','ы'],'его друг'),X(['кілт','і'],'его ключ')]]]]]},
+  {h:'Сендердің, Сіздердің: сначала мн. число',r:[
+  ['Мн. число',[['после гласных, р, у, й','лар / лер',[X(['бала','лар'],'дети'),X(['үй','лер'],'дома')]],['после л, м, н, ң, з, ж','дар / дер',[X(['қыз','дар'],'дочери'),X(['есім','дер'],'имена')]],['после остальных','тар / тер',[X(['дос','тар'],'друзья'),X(['кілт','тер'],'ключи')]]]],
+  ['Потом',[['сендердің','ың / ің',[X(['бала','лар','ың'],'ваши дети',2),X(['үй','лер','ің'],'ваши дома',2)]],['сіздердің','ыңыз / іңіз',[X(['бала','лар','ыңыз'],'Ваши дети',2),X(['үй','лер','іңіз'],'Ваши дома',2)]]]]]}],
+ n:['В речи «менің, сенің…» обычно опускают: мақсатым = моя цель.']},
+22:{f:[['глагол','кел','w'],['окончание','іңіз','c'],['пожалуйста','ші','o']],res:'Келіңізші!',ru:'Приходите, пожалуйста!',
+ s:['Кому говорим? С «сен» — только основа глагола.','Глагол на <b>гласную</b> или <b>согласную</b>? Твёрдый или мягкий?'],
+ t:[{h:'Окончания',r:[
+  ['Сен',[['','ничего',[X(['бар',''],'Иди!'),X(['кел',''],'Приходи!')]]]],
+  ['Сіз',[['на гласную','ңыз / ңіз',[X(['жаса','ңыз'],'Делайте!'),X(['же','ңіз'],'Ешьте!')]],['на согласную','ыңыз / іңіз',[X(['бар','ыңыз'],'Идите!'),X(['кел','іңіз'],'Приходите!')]]]],
+  ['Сендер',[['на гласную','ңдар / ңдер',[X(['жаса','ңдар'],'Делайте! (ребята)'),X(['же','ңдер'],'Ешьте! (ребята)')]],['на согласную','ыңдар / іңдер',[X(['бар','ыңдар'],'Идите! (ребята)'),X(['кел','іңдер'],'Приходите! (ребята)')]]]],
+  ['Сіздер',[['на гласную','ңыздар / ңіздер',[X(['жаса','ңыздар'],'Делайте! (всем, вежливо)'),X(['же','ңіздер'],'Ешьте! (всем, вежливо)')]],['на согласную','ыңыздар / іңіздер',[X(['бар','ыңыздар'],'Идите! (всем, вежливо)'),X(['кел','іңіздер'],'Приходите! (всем, вежливо)')]]]]]},
+  {h:'Особые случаи и смягчение',r:[
+  ['Қ, К, П',[['перед гласной','ғ, г, б',[X(['шы','ғ','ыңыз'],'Выходите!'),X(['жа','б','ыңыз'],'Закройте!')]]]],
+  ['Смягчение',[['твёрдое','шы',[X(['бар','шы'],'Иди, пожалуйста!')]],['мягкое','ші',[X(['кел','ші'],'Приходи, пожалуйста!'),X(['келіңіз','ші'],'Приходите, пожалуйста!')]]]]]}],n:[]},
+29:{f:[['кто','Сен','w'],['слово','дәрігер','w'],['окончание','сің','y'],['вопрос','бе?','o']],res:'Сен дәрігерсің бе?',ru:'Ты врач?',
+ s:['Твёрдое или мягкое слово?','Какая последняя буква? От неё зависит мын / бын / пын.'],
+ t:[{h:'Окончания',r:[
+  ['Мен',[['после гласн., р, л, м, н','мын / мін',[X(['бала','мын'],'я ребёнок'),X(['дәрігер','мін'],'я врач')]],['после з, ж','бын / бін',[X(['қыз','бын'],'я девушка')]],['после глухих','пын / пін',[X(['қазақ','пын'],'я казах'),X(['студент','пін'],'я студент')]]]],
+  ['Сен',[['','сың / сің',[X(['қазақ','сың'],'ты казах'),X(['дәрігер','сің'],'ты врач')]]]],
+  ['Сіз',[['','сыз / сіз',[X(['қазақ','сыз'],'Вы казах'),X(['дәрігер','сіз'],'Вы врач')]]]],
+  ['Біз',[['после гласн., р, л, й','мыз / міз',[X(['бала','мыз'],'мы дети'),X(['дәрігер','міз'],'мы врачи')]],['после м, н, ң, з, ж','быз / біз',[X(['қыз','быз'],'мы девушки'),X(['мұғалім','біз'],'мы учителя')]],['после глухих','пыз / піз',[X(['қазақ','пыз'],'мы казахи'),X(['студент','піз'],'мы студенты')]]]],
+  ['Сендер',[['','сыңдар / сіңдер',[X(['қазақ','сыңдар'],'вы казахи'),X(['дәрігер','сіңдер'],'вы врачи')]]]],
+  ['Сіздер',[['','сыздар / сіздер',[X(['қазақ','сыздар'],'Вы казахи'),X(['дәрігер','сіздер'],'Вы врачи')]]]],
+  ['Ол, Олар',[['','ничего',[X(['Ол дәрігер',''],'он врач')]]]]]},
+  {h:'Вопрос',r:[['Частица',[['после гласных, р, л, й, у','ма / ме',[X(['Ол бала',' ма?'],'Он ребёнок?'),X(['Ол дәрігер',' ме?'],'Он врач?')]],['после м, н, ң, з, ж','ба / бе',[X(['Сен қазақсың',' ба?'],'Ты казах?'),X(['Сен дәрігерсің',' бе?'],'Ты врач?')]],['после остальных','па / пе',[X(['Ол қазақ',' па?'],'Он казах?'),X(['Ол студент',' пе?'],'Он студент?')]]]]]}],n:[]},
+34:{f:[['глагол','көр','w'],['ған / қан','ген','c'],['не','жоқ','w'],['окончание','пын','y']],res:'Мен көрген жоқпын',ru:'Я не видел',
+ s:['Глагол твёрдый или мягкий? На гласную/звонкую или на глухую?','После «жоқ» окончания всегда твёрдые.'],
+ t:[{h:'Шаг 1: ған / ген / қан / кен',r:[
+  ['Твёрдый',[['на гласную или звонкую','ған',[X(['қара','ған'],'смотрел'),X(['бар','ған'],'ходил')]],['на глухую','қан',[X(['айт','қан'],'сказал'),X(['шық','қан'],'вышел')]]]],
+  ['Мягкий',[['на гласную или звонкую','ген',[X(['көр','ген'],'видел'),X(['кел','ген'],'пришёл')]],['на глухую','кен',[X(['іш','кен'],'пил'),X(['кет','кен'],'уехал')]]]]]},
+  {h:'Шаг 2: жоқ + лицо',r:[
+  ['Мен',[['','жоқпын',[X(['көрген жоқ','пын'],'я не видел')]]]],['Сен',[['','жоқсың',[X(['ішкен жоқ','сың'],'ты не пил')]]]],['Сіз',[['','жоқсыз',[X(['барған жоқ','сыз'],'Вы не ходили')]]]],['Біз',[['','жоқпыз',[X(['айтқан жоқ','пыз'],'мы не сказали')]]]],['Сендер',[['','жоқсыңдар',[X(['келген жоқ','сыңдар'],'вы не пришли')]]]],['Сіздер',[['','жоқсыздар',[X(['қараған жоқ','сыздар'],'Вы не смотрели')]]]],['Ол, Олар',[['','жоқ',[X(['білген жоқ',''],'он не знал')]]]]]},
+  {h:'Вопрос',r:[['Частица',[['после н, ң, з','ба',[X(['Сен көрген жоқсың',' ба?'],'Ты не видел?')]],['после жоқ','па',[X(['Ол көрген жоқ',' па?'],'Он не видел?')]],['после р','ма',[X(['Сендер көрген жоқсыңдар',' ма?'],'Вы не видели?')]]]]]}],n:[]},
+36:{f:[['раньше','бұрын','o'],['глагол','бар','w'],['а / е / й','а','g'],['тын / тін','тын','c'],['окончание','мын','y']],res:'Мен бұрын баратынмын',ru:'Раньше я ходил (регулярно)',
+ s:['На согласную: твёрдый <b>+а</b>, мягкий <b>+е</b>; на гласную <b>+й</b>.','Твёрдое → <b>тын</b>, мягкое → <b>тін</b>.','Окончание лица.'],
+ t:[{h:'Шаг 1: а / е / й',r:[
+  ['Твёрдый',[['на согласную','+а',[X(['бар','а','тын'],'ходил'),X(['жаз','а','тын'],'писал')]],['на гласную','+й',[X(['ойна','й','тын'],'играл')]]]],
+  ['Мягкий',[['на согласную','+е',[X(['кел','е','тін'],'приходил'),X(['біл','е','тін'],'знал')]],['на гласную','+й',[X(['сөйле','й','тін'],'говорил')]]]],
+  ['Особые',[['ы / і + й','и',[X(['оқ','и','тын'],'читал')]],['й + а','я',[X(['қо','я','тын'],'ставил')]],['қ + а','ға',[X(['шы','ға','тын'],'выходил')]],['к + е','ге',[X(['тө','ге','тін'],'проливал')]],['п + а','ба',[X(['жа','ба','тын'],'закрывал')]]]]]},
+  {h:'Шаг 2: лицо',r:[
+  ['Мен',[['','тынмын / тінмін',[X(['баратын','мын'],'я ходил'),X(['келетін','мін'],'я приходил')]]]],['Сен',[['','тынсың / тінсің',[X(['оқитын','сың'],'ты читал')]]]],['Сіз',[['','тынсыз / тінсіз',[X(['келетін','сіз'],'Вы приходили')]]]],['Біз',[['','тынбыз / тінбіз',[X(['баратын','быз'],'мы ходили'),X(['істейтін','біз'],'мы работали')]]]],['Сендер',[['','тынсыңдар / тінсіңдер',[X(['ойнайтын','сыңдар'],'вы играли')]]]],['Сіздер',[['','тынсыздар / тінсіздер',[X(['білетін','сіздер'],'Вы знали')]]]],['Ол, Олар',[['','тын / тін',[X(['баратын',''],'он ходил')]]]]]}],n:[]},
+40:{f:[['вопрос','қайда','w'],['глагол','бар','w'],['ар / ер / р','ар','g'],['еді + лицо','едің?','y']],res:'Сен қайда барар едің?',ru:'Куда бы ты пошёл?',
+ s:['На согласную: твёрдый <b>+ар</b>, мягкий <b>+ер</b>; на гласную <b>+р</b>.','В конце «еді» с окончанием лица.'],
+ t:[{h:'Шаг 1: ар / ер / р',r:[
+  ['Твёрдый',[['на согласную','+ар',[X(['айт','ар'],'сказал бы')]],['на гласную','+р',[X(['оқы','р'],'прочитал бы')]]]],
+  ['Мягкий',[['на согласную','+ер',[X(['кел','ер'],'пришёл бы')]],['на гласную','+р',[X(['сөйле','р'],'поговорил бы')]]]],
+  ['Особые',[['й + ар','яр',[X(['қо','яр'],'поставил бы')]],['қ + ар','ғар',[X(['шы','ғар'],'вышел бы')]],['к + ер','гер',[X(['тө','гер'],'вылил бы')]],['п + ар','бар',[X(['жа','бар'],'закрыл бы')]]]]]},
+  {h:'Шаг 2: еді + лицо',r:[
+  ['Мен',[['','едім',[X(['айтар ','едім'],'я бы сказал')]]]],['Сен',[['','едің',[X(['барар ','едің'],'ты бы пошёл')]]]],['Сіз',[['','едіңіз',[X(['келер ','едіңіз'],'Вы бы пришли')]]]],['Біз',[['','едік',[X(['жазар ','едік'],'мы бы написали')]]]],['Сендер',[['','едіңдер',[X(['кетер ','едіңдер'],'вы бы уехали')]]]],['Сіздер',[['','едіңіздер',[X(['оқыр ','едіңіздер'],'Вы бы прочитали')]]]],['Ол, Олар',[['','еді',[X(['айтар ','еді'],'он бы сказал')]]]]]}],n:[]}};
+const TV='Казахские гласные бывают <b>твёрдые</b> (а, о, ұ, ы) и <b>мягкие</b> (ә, е, ө, ү, і). Окончание подстраивается под последнюю гласную слова.';
+const STEPS={
+13:[['На какую букву оканчивается слово?','Если гласной — окончание короткое (м, ң…). Если согласной — окончание начинается с гласной (ым, ың…).',[['ана','last','а — гласная → ана + м = <b>анам</b>'],['дос','last','с — согласная → дос + ым = <b>досым</b>']]],
+ ['Какая последняя гласная в слове?',TV+' После твёрдой — ы, после мягкой — і.',[['дос','lastV','о — твёрдая → <b>досым</b>'],['кілт','lastV','і — мягкая → <b>кілтім</b>']]]],
+22:[['Кому вы говорите?','Одному человеку на «ты» (сен) — глагол без изменений: <b>Бар!</b> (Иди!). Остальным — добавьте окончание из таблицы.',[]],
+ ['На какую букву оканчивается глагол?','Если гласной — окончание начинается сразу с ң. Если согласной — с ың / ің.',[['жаса','last','а — гласная → <b>жасаңыз</b>'],['бар','last','р — согласная → <b>барыңыз</b>']]],
+ ['Какая последняя гласная?',TV+' Твёрдая → окончание с ы, мягкая → с і.',[['бар','lastV','а — твёрдая → <b>барыңыз</b>'],['кел','lastV','е — мягкая → <b>келіңіз</b>']]]],
+29:[['Какая последняя гласная в слове?',TV+' Твёрдая → окончание с ы, мягкая → с і.',[['қазақ','lastV','а — твёрдая → <b>қазақсың</b>'],['дәрігер','lastV','е — мягкая → <b>дәрігерсің</b>']]],
+ ['Для «мен» и «біз»: на какую букву оканчивается слово?','От последней буквы зависит первая буква окончания: м, б или п. Какая именно — в таблице ниже.',[['дәрігер','last','р → <b>дәрігермін</b>'],['қыз','last','з → <b>қызбын</b>'],['қазақ','last','қ → <b>қазақпын</b>']]]],
+34:[['Какая последняя гласная в глаголе?',TV+' Твёрдая → ған / қан, мягкая → ген / кен.',[['бар','lastV','а — твёрдая → <b>барған</b>'],['кел','lastV','е — мягкая → <b>келген</b>']]],
+ ['На какую букву оканчивается глагол?','Глухие согласные — к, қ, п, с, т, ш (их произносят без голоса). После них — қан / кен. После всех остальных букв — ған / ген.',[['айт','last','т — глухая → <b>айтқан</b>'],['кел','last','л — не глухая → <b>келген</b>']]],
+ ['Добавьте «жоқ» и окончание лица','После «жоқ» окончания всегда твёрдые.',[['көрген жоқ','none','→ Мен <b>көрген жоқпын</b> — я не видел']]]],
+36:[['На какую букву оканчивается глагол?','На согласную — добавьте а или е. На гласную — добавьте й.',[['бар','last','р — согласная → <b>бара</b>…'],['ойна','last','а — гласная → <b>ойнай</b>…']]],
+ ['Какая последняя гласная?',TV+' Твёрдая → а и тын, мягкая → е и тін.',[['бар','lastV','а — твёрдая → <b>баратын</b>'],['кел','lastV','е — мягкая → <b>келетін</b>']]],
+ ['Добавьте окончание лица','Какое — в таблице ниже.',[['баратын','none','→ Мен <b>баратынмын</b> — раньше я ходил']]]],
+40:[['На какую букву оканчивается глагол?','На гласную — просто +р. На согласную — +ар или +ер.',[['оқы','last','ы — гласная → <b>оқыр</b>'],['айт','last','т — согласная → <b>айтар</b>']]],
+ ['Какая последняя гласная?',TV+' Твёрдая → ар, мягкая → ер.',[['айт','lastV','а — твёрдая → <b>айтар</b>'],['кел','lastV','е — мягкая → <b>келер</b>']]],
+ ['Добавьте «еді» с окончанием лица','Какое — в таблице ниже.',[['айтар','none','→ Сен <b>айтар едің</b> — ты бы сказал']]]]};
+for(const k in STEPS)RULES[k].s=STEPS[k];
+const hlw=(w,t)=>{const i=t=='last'?w.length-1:t=='lastV'?lvI(w):-1;return i<0?w:w.slice(0,i)+`<u>${w[i]}</u>`+w.slice(i+1)};
+const EXS=[];
+const exHTML=exs=>exs.map(([b,ru,hi])=>`<div class="exl"><span class="ebs">${b.map((x,i)=>`${i?'<span class="plus">+</span>':''}<span class="eb ${i==0?'w':i==hi?'y':'gr'}">${x.trim()||'∅'}</span>`).join('')}</span><span class="eq">= <b>${b.join('').replace(/ +/g,' ')}</b> — ${ru}</span></div>`).join('');
+function ruleHTML(R){
+ let h=`<div class="fml">${R.f.map(([l,v,c],i)=>`${i?'<span class="plus">+</span>':''}<span class="blk ${c}"><small>${l}</small>${v}</span>`).join('')}</div><p class="res">= <b>${R.res}</b> — ${R.ru}</p>`;
+ h+=`<h4>Как выбрать окончание</h4><ol class="steps">${R.s.map(([q,e,xs])=>`<li><div><p class="sq">${q}</p><p class="se">${e}</p>${xs.map(([w,t,r])=>`<div class="sx"><span class="sw2">${hlw(w,t)}</span><span>${r}</span></div>`).join('')}</div></li>`).join('')}</ol><p class="tap">Нажмите на окончание — появится пример</p>`;
+ h+=R.t.map(T=>`<h4>${T.h}</h4><div class="tbl">${T.r.map(([w,ps])=>`<div class="tr"><div class="who">${w}</div><div class="cells">${ps.map(([l,v,ex])=>{EXS.push(ex);return`<button class="pill" data-ex="${EXS.length-1}">${l?`<small>${l}</small>`:''}<b>${v}</b></button>`}).join('')}</div><div class="exbox"></div></div>`).join('')}</div>`).join('');
+ return h+R.n.map(x=>`<div class="call">${x}</div>`).join('')}
+for(const k in RULES)TOP[k].rule=ruleHTML(RULES[k]);
+
+const QW={не:'что',кімге:'кому',қалай:'как',қайда:'куда / где',қашан:'когда',кіммен:'с кем',қайдан:'откуда',неге:'почему',кімді:'кого'};
+
+let S={v:'home',m:'build',q:true,ro:{},st:{}};
+try{const L=JSON.parse(localStorage.getItem('kzf2')||'null');if(L)S={...S,...L}}catch(e){}
+const save=()=>{try{localStorage.setItem('kzf2',JSON.stringify(S))}catch(e){}};
+const stOf=k=>S.st[k]||(S.st[k]={d:0,ok:0,s:0,b:0});
+function score(ok){const s=stOf(S.v);s.d++;if(ok){s.ok++;s.s++;s.b=Math.max(s.b,s.s)}else s.s=0;save();const e=document.getElementById('st');if(e)e.innerHTML=statsTxt()}
+const statsTxt=()=>{const s=stOf(S.v);return`С первой попытки: <b>${s.ok}</b> из <b>${s.d}</b> · серия <b>${s.s}</b> · рекорд <b>${s.b}</b>`};
+
+const hd=document.getElementById('hd'),app=document.getElementById('app');
+let it,si,vals,bad,fin,msg,E,C,W;
+
+function home(){
+  hd.innerHTML=`<div class="pl y"><p class="over">Тренажёр к учебнику</p><h1>Формула казахского языка</h1><span class="ar">↗</span><p class="auth">Владислав Тен</p></div>`;
+  app.innerHTML=`<p class="lead">Выберите <b>одну тему</b> — номера как в учебнике. Внутри — короткое правило и три вида упражнений только по ней.</p><div class="topics">`+
+  [13,22,29,34,36,40].map(t=>{const T=TOP[t],s=S.st[t];return`<button class="tc ${T.c}" data-go="${t}"><span class="n">${t}</span><span class="t">${T.t}</span>${T.f?`<span class="f">${T.f}</span>`:''}<span class="d">${T.sub}</span><span class="e">${T.d}</span><span class="p">${T.page}${s&&s.d?` · решено ${s.d}, с первой попытки ${s.ok}`:''}</span><span class="go">↗</span></button>`}).join('')+
+  `<button class="tc warm" data-go="sort"><span class="n">0</span><span class="t">Разминка</span><span class="d">Главный принцип: окончание подстраивается под последнюю гласную слова</span><span class="e">бала → балалар · үй → үйлер</span><span class="go">↗</span></button></div>`}
+
+const bar=()=>`<div class="bar"><button class="back" data-go="home">← Темы</button><span class="bk">Тренажёр к учебнику<br>«Формула казахского языка»</span></div>`;
+
+function topic(){
+  const t=+S.v,T=TOP[t];S.pane=S.pane||{};const pane=S.pane[t]||'rule';
+  hd.innerHTML=bar()+`<div class="th ${T.c}"><span class="n">Тема ${t} · ${T.page}</span><h2>${T.t}</h2>${T.f?`<p class="f">${T.f}</p>`:''}<p>${T.sub}</p></div>
+  <div class="ptabs"><button class="ptab${pane=='rule'?' on':''}" data-p="rule">Правило</button><button class="ptab${pane=='ex'?' on':''}" data-p="ex">Упражнения</button></div>`;
+  if(pane=='rule'){app.innerHTML=`<div class="rulebox">${T.rule}</div><button class="next" data-p="ex">К упражнениям ↗</button>`;return}
+  app.innerHTML=`<div class="tabs">${[['build','Собрать'],['err','Найди ошибку'],['card','Карточки']].map(([m,l])=>`<button class="tab${S.m==m?' on':''}" data-m="${m}">${l}</button>`).join('')}</div>
+  ${T.opt?`<div class="tgl"><span>${T.opt}</span><button class="sw${S.q?' on':''}" data-act="q">${S.q?'Да':'Нет'}</button></div>`:''}
+  <div class="pn" id="pn"></div><p class="stats" id="st">${statsTxt()}</p>`;
+  newTask()}
+
+function sortScreen(){
+  hd.innerHTML=bar()+`<div class="th l"><span class="n">Разминка · главный принцип языка</span><h2>Твёрдое или мягкое</h2><p>Окончание подстраивается под последнюю гласную слова. Твёрдая гласная (а, о, ұ, ы) → твёрдое окончание, мягкая (ә, е, ө, ү, і) → мягкое. Выберите правильную форму.</p></div>`;
+  app.innerHTML=`<div class="pn" id="pn"></div><p class="stats" id="st">${statsTxt()}</p>`;newTask()}
+
+const mk=()=>{const t=+S.v,q=!!TOP[t].opt&&S.q&&Math.random()<.45;return[13,22,36].includes(t)?gen2(t,q):gen(t,q)};
+const head=it=>`<p class="lbl">Скажите по-казахски</p><p class="ru">${it.ru}</p>${it.tag?`<p class="tag">${it.tag}</p>`:''}`;
+
+function newTask(){
+  if(S.v=='sort'){const n=Math.random()<.5;let w,ru,end,bad;
+    let base,tgt;if(n){const it=pick([...NOUNS,...N13].filter(x=>!['үйде','жұмыста','Астанада','мектепте','француз'].includes(x[0])));w=it[0];base=it[1];tgt=it[2];ru='мн. число';end=plur(w);bad=end[0]+(H(w)?'ер':'ар')}
+    else{const it=pick(V34);w=it[0];base=INF[w];tgt='я не '+it[1];ru='тема 34: глагол + ған / ген + жоқ';end=part(w);bad={'ған':'ген','ген':'ған','қан':'кен','кен':'қан'}[end]}
+    const fm=x=>n?w+x:'Мен '+w+x+' жоқпын';W={w,ru,base,tgt,end,n,good:fm(end),opts:shuf([fm(end),fm(bad)]),a:null}}
+  else if(S.m=='build'){it=mk();si=0;vals=[];bad=false;fin=false;msg=''}
+  else if(S.m=='err'){const i=mk(),c=i.steps.map(s=>s.ans),sh=[...c];let k=-1;if(Math.random()<.5){k=Math.random()*i.steps.length|0;sh[k]=pick(i.steps[k].opts.filter(o=>o!==c[k]))}E={it:i,c,sh,k,a:null}}
+  else C={it:mk(),f:false};
+  render()}
+
+function render(){const pn=document.getElementById('pn');if(!pn)return;
+  if(S.v=='sort'){const w=W.w,h=H(w);let x=`<div class="src"><p class="lbl">Слово</p>${W.n?`<p class="word">${W.a?hlw(w,'lastV'):w}</p><p class="wtr">${W.base}</p>`:`<p class="word">${infz(w)}</p><p class="wtr">${W.base}</p><p class="stem">основа: <b>${W.a?hlw(w,'lastV'):w}</b> — к ней добавляем окончание</p>`}</div><p class="task">Как сказать <b>«${W.tgt}»</b>?<small>${W.ru}</small></p><div class="opts">${W.opts.map((o,i)=>`<button class="op${W.a?(o===W.good?' yes':i===W.a.i?' no':''):''}" style="${W.n?'':'grid-column:1/-1;font-size:20px'}" data-act="w${i}"${W.a?' disabled':''}>${o}</button>`).join('')}</div>`;
+    if(W.a)x+=`<p class="why" style="color:${W.a.ok?'var(--g)':'var(--c)'};font-weight:700">${W.a.ok?'Верно!':'Не совсем.'}</p><p class="mut" style="font-size:15px">Последняя гласная в ${W.n?'':'основе '}«${w}» — <b style="color:var(--y)">${lv(w)}</b>, она ${h?'твёрдая (а, о, ұ, ы)':'мягкая (ә, е, ө, ү, і)'}. Поэтому и окончание ${h?'твёрдое':'мягкое'}.</p><p class="full">${W.good} <span style="color:var(--mut);font:400 16px Roboto,sans-serif">— ${W.tgt}</span></p><button class="next" data-act="next">Дальше ↗</button>`;
+    pn.innerHTML=x;return}
+  if(S.m=='build'){const line=it.parts.map(x=>{if(typeof x!='number')return`<span>${x}</span>`;if(x<si||fin)return`<span class="sl ok">${vals[x]||'∅'}</span>`;return x==si?`<span class="sl cur">?</span>`:`<span class="sl fu">…</span>`}).join('');
+    pn.innerHTML=head(it)+`<p class="lbl" style="margin-top:14px">Соберите по блокам</p><div class="line" style="margin-top:6px">${line}</div>`+(fin?`<p class="full">${sent(it,vals)}</p><p class="mut">${bad?'С подсказкой — следующее получится!':'Без единой ошибки!'}</p><button class="next" data-act="next">Дальше ↗</button>`:`<div class="opts">${it.steps[si].opts.map(o=>`<button class="op" data-o="${o}">${lab(o)}</button>`).join('')}</div><p class="why" id="why">${msg}</p>`);return}
+  if(S.m=='err'){const e=E;let h=`<p class="lbl">Перевод: ${e.it.ru}</p>${e.it.tag?`<p class="tag">${e.it.tag}</p>`:''}<p class="full" style="color:var(--ink)">${e.a?sent(e.it,e.sh,e.k):sent(e.it,e.sh)}</p>`;
+    if(!e.a)h+=`<p class="q" style="margin-top:14px">Здесь всё верно?</p><div class="opts"><button class="op" data-act="ok">Верно</button><button class="op" data-act="bad">Есть ошибка</button></div>`;
+    else{const right=(e.k<0)===(e.a=='ok');h+=`<p class="why" style="color:${right?'var(--g)':'var(--c)'};font-weight:700">${right?'Точно!':'Не совсем.'}</p>`+(e.k<0?`<p class="mut">Предложение правильное.</p>`:`<p class="mut">Правильно:</p><p class="full">${sent(e.it,e.c)}</p><p class="why">${e.it.steps[e.k].why}</p>`)+`<button class="next" data-act="next">Дальше ↗</button>`}
+    pn.innerHTML=h;return}
+  const c=C;pn.innerHTML=`<button class="flip" data-act="flip"><p class="lbl">Скажите вслух по-казахски</p><p class="ru">${c.it.ru}</p>${c.it.tag?`<p class="tag">${c.it.tag}</p>`:''}${c.f?`<p class="full">${sent(c.it,c.it.steps.map(s=>s.ans))}</p>`:`<p class="hint">Нажмите, чтобы проверить</p>`}</button>`+(c.f?`<div class="opts" style="margin-top:12px"><button class="op" data-act="again">Повторить</button><button class="op yes" data-act="know">Знаю</button></div>`:'')}
+
+function show(){window.scrollTo(0,0);if(S.v=='home')home();else if(S.v=='sort')sortScreen();else topic()}
+const infz=s=>{const c=lc(s),b=s.slice(0,-1);return 'ыі'.includes(c)?b+'у':V.includes(c)?s+'у':alt(s)+'у'};
+const INF={қара:'смотреть',іш:'пить',кел:'приходить',бар:'ходить, идти',көр:'видеть',айт:'сказать',жаз:'писать',оқы:'читать',тыңда:'слушать',же:'есть (кушать)',ұйықта:'спать',шық:'выходить',сөйле:'говорить',біл:'знать',кет:'уезжать',тап:'найти',ойна:'играть',жүз:'плавать'};
+const grp=w=>{const c=lc(w);return V.includes(c)?0:'рлмнйң'.includes(c)?1:'зж'.includes(c)?2:3};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ex!==undefined){const box=b.closest('.tr').querySelector('.exbox'),on=b.classList.contains('on');b.closest('.cells').querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));if(on){box.innerHTML='';return}b.classList.add('on');box.innerHTML=exHTML(EXS[+d.ex]);return}
+  if(d.p){S.pane=S.pane||{};S.pane[S.v]=d.p;save();show();return}
+  if(d.go){S.v=d.go;save();show();return}
+  if(d.m){S.m=d.m;save();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.m==S.m));newTask();return}
+  if(d.o!==undefined){const st=it.steps[si];if(d.o===st.ans){vals[si]=d.o;si++;msg='';if(si>=it.steps.length){fin=true;score(!bad)}render()}else{bad=true;b.classList.add('no');b.disabled=true;msg=st.why;document.getElementById('why').textContent=msg}return}
+  const a=d.act;if(!a)return;
+  if(a=='q'){S.q=!S.q;save();b.classList.toggle('on',S.q);b.textContent=S.q?'Да':'Нет';newTask()}
+  else if(a=='next')newTask();
+  else if(a[0]=='w'&&S.v=='sort'&&!W.a){const i=+a[1],ok=W.opts[i]===W.good;W.a={i,ok};score(ok);render()}
+  else if(a=='ok'||a=='bad'){E.a=a;score((E.k<0)===(a=='ok'));render()}
+  else if(a=='flip'){if(!C.f){C.f=true;render()}}
+  else if(a=='know'||a=='again'){score(a=='know');newTask()}
+  else if(a[0]=='h'&&W.st==0){if((a=='h1')===H(W.w)){W.st=1;W.msg=`Последняя гласная «${lv(W.w)}» → ${H(W.w)?'твёрдое':'мягкое'}.`;render()}else{W.bad=true;b.classList.add('no');b.disabled=true;document.getElementById('why').textContent=`Посмотрите на последнюю гласную: «${lv(W.w)}».`}}
+  else if(a[0]=='g'&&W.st==1){if(+a[1]===grp(W.w)){W.st=2;W.msg='';score(!W.bad);render()}else{W.bad=true;b.classList.add('no');b.disabled=true;document.getElementById('why').textContent=`Последняя буква — «${lc(W.w)}».`}}
+});
+if(!['home','sort','13','22','29','34','36','40'].includes(String(S.v)))S.v='home';
+show();
+}
+</script>
+</body>
+</html>
